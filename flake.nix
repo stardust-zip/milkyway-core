@@ -75,47 +75,38 @@
             packages = with python.pkgs; [
               venvShellHook
               pip
-              python-lsp-server
+              python-lsp-server # Python implementation of the lsp
+              pkgs.basedpyright # Type checker for Python
 
-              pytest
-              requests
-              fastapi
-              pytest
-              uvicorn
-              pytest-mock
-              pymysql
-              alembic
-              cryptography
+              # Core Web Framework
+              fastapi # Web framework for building APIs
+              uvicorn # Lightning-fast ASGI server
+              httpx # Next generation HTTP client
+              python-multipart # Streaming multipart parser for Python
 
-              httpx
-              python-http-client
-              sqlmodel
+              # Database (Async PostgreSQL via SQLModel/SQLAlchemy)
+              sqlmodel # Module to work with SQL databases
+              sqlalchemy # Python SQL toolkit and ORM
+              alembic # Database migration tool for SQLAlchemy
+              asyncpg # Asyncio PostgreSQL driver
+              psycopg2 # PostgreSQL database adapter for Python
 
-              sqlalchemy
-              python-dotenv
-              python-jose
-              alembic
-              pydantic
-              pydantic-settings
-              email-validator
-              passlib
-              bcrypt
-              python-multipart
-              jwt
-              pyjwt
+              # Security & Auth
+              python-dotenv # Add .env support to django/flask apps in dev and deploy
+              pydantic # Data validation and settings management using Python type hinting
+              pydantic-settings # Settings management using pydantic
+              email-validator # Email syntax and deliverability validation library
+              bcrypt # Modern password hashing for your software and server
+              pyjwt # JSON Web Token implementation in Python
+              cryptography # Package which provides cryptographic recipes and primitives
 
-              # Add whatever else you'd like here.
-              pkgs.basedpyright
+              # Testing & Dev Tools
+              pytest # Framework for writing tests
+              pytest-asyncio # Library for testing asyncio with pytest
+              pytest-mock # Thin wrapper around the mock package for easier use with pytest
+              requests # HTTP library for Python
 
-              pkgs.sqlite
-              pkgs.sqlite-web
-
-              # pkgs.black
-              # or
-              python.pkgs.black
-              pkgs.ruff
-              # or
-              # python.pkgs.ruff
+              pkgs.ruff # Extremely fast Pytho linter and code formatter
 
             ];
           };
